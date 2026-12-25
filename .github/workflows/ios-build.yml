@@ -67,7 +67,7 @@ jobs:
           echo "✅ IPA created: build/Chord.ipa"
 
       - name: Upload build artifacts (.app)
-        uses: actions/upload-artifact@v6.0.0
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: ios-build
           path: |
@@ -76,7 +76,7 @@ jobs:
           retention-days: 30
 
       - name: Upload IPA (for AltStore)
-        uses: actions/upload-artifact@v6.0.0
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: ios-ipa
           path: build/Chord.ipa

@@ -43,7 +43,7 @@ class UserDto {
       return UserDto(
         id: json['id']?.toString() ?? '',
         username: json['username'] as String,
-        email: json['email'] as String,
+        email: json['email'] as String? ?? '',
         displayName: json['displayName'] as String?,
         avatarUrl: json['avatarUrl'] as String?,
         createdAt: DateTime.parse(json['createdAt'].toString()),

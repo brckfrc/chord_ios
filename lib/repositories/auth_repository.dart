@@ -127,8 +127,14 @@ class AuthRepository {
   /// Logout (clear tokens)
   Future<void> logout() async {
     try {
-      // Optional: Call backend logout endpoint
-      await _apiClient.post('/auth/logout');
+      // The backend ends the session this refresh token belongs to
+      final refreshToken = await _storage.getRefreshToken();
+      if (refreshToken != null) {
+        await _apiClient.post(
+          '/auth/logout',
+          data: RefreshTokenDto(refreshToken: refreshToken).toJson(),
+        );
+      }
     } catch (_) {
       // Ignore errors, clear local storage anyway
     } finally {
